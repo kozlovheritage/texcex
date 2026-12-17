@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dialog";
 
 /* ─── Типы ─── */
-interface CaseDetail { label: string; value: string; fake?: boolean }
+interface CaseDetail { label: string; value: string }
 interface CaseItem {
   id: number;
   client: string;
@@ -17,7 +17,6 @@ interface CaseItem {
   status: 'done' | 'wip';
   metrics: string;
   metricLabel: string;
-  metricFake?: boolean;
   metricIsText?: boolean;
   gradient: string;
   tags: string[];
@@ -25,26 +24,22 @@ interface CaseItem {
   details: CaseDetail[];
 }
 
-/*
-  * — заглушка, реальные данные будут добавлены позже.
-  Все такие значения помечены fake: true / metricFake: true.
-*/
 const casesData: CaseItem[] = [
   {
     id: 1,
     client: 'Аюна Бабуева',
     status: 'done',
-    metrics: '*₽1.4 млн*',
-    metricLabel: 'запуск',
-    metricFake: true,
+    metrics: 'Клиентский путь',
+    metricLabel: 'от первого интереса до заявки',
+    metricIsText: true,
     gradient: 'from-[#1F3A5F]/70 to-[#1A2236]/50',
     tags: ['Сайт', 'Автоворонка', 'Онлайн-касса'],
     description:
-      'Разработали лендинг под запуск, собрали автоворонку в Telegram с прогревом и серией касаний, подключили онлайн-кассу по 54-ФЗ. Вся цепочка — от первого клика до оплаты — работает без ручного участия.',
+      'Создали страницу продукта и Telegram-воронку, которая знакомит аудиторию с предложением и сопровождает её на пути к заявке.',
     details: [
-      { label: 'Услуги', value: 'Сайт, автоворонка, онлайн-касса' },
-      { label: 'Запуск', value: '*₽1.4 млн*', fake: true },
-      { label: 'Конверсия воронки', value: '*+210%*', fake: true },
+      { label: 'Решение', value: 'Страница продукта и Telegram-воронка' },
+      { label: 'Фокус', value: 'Последовательное знакомство с предложением' },
+      { label: 'Результат', value: 'Путь клиента собран в единую систему' },
     ],
   },
   {
@@ -52,16 +47,17 @@ const casesData: CaseItem[] = [
     client: 'Вера Малыгина',
     project: 'Фабрика заготовок',
     status: 'done',
-    metrics: '~₽6 млн',
-    metricLabel: 'на первом боевом запуске платформы',
+    metrics: 'Свой аналог GetCourse',
+    metricLabel: 'клубная платформа для участниц',
+    metricIsText: true,
     gradient: 'from-[#1F3A5F]/70 to-[#1A2236]/50',
     tags: ['Цифровой продукт', 'Клуб', 'Мини-LMS', 'Библиотека материалов'],
     description:
-      'Связали знакомство с продуктом и продажу сборников с клубной платформой — собственным аналогом GetCourse. В личном кабинете участницы получают доступ к библиотеке рецептов, видео, меню и практических материалов.',
+      'Создали клубную платформу — собственный аналог GetCourse, где участницы получают доступ к библиотеке рецептов, видео, меню и практических материалов.',
     details: [
-      { label: 'Первый запуск', value: '~6 млн рублей' },
-      { label: 'Библиотека', value: '12 тематических разделов' },
       { label: 'Платформа', value: 'Собственный аналог GetCourse' },
+      { label: 'Материалы', value: 'Рецепты, видео, меню и практические материалы' },
+      { label: 'Для участниц', value: 'Клуб и библиотека в личном кабинете' },
     ],
   },
   {
@@ -69,17 +65,17 @@ const casesData: CaseItem[] = [
     client: 'Анна Позднякова',
     project: 'WOMOMS',
     status: 'done',
-    metrics: '*₽860к*',
-    metricLabel: 'запуск',
-    metricFake: true,
+    metrics: 'Цифровое сообщество',
+    metricLabel: 'WOMOMS',
+    metricIsText: true,
     gradient: 'from-[#1F3A5F]/70 to-[#1A2236]/50',
     tags: ['Сайт', 'Автоворонка', 'Онлайн-касса'],
     description:
-      'Разработали сайт для сообщества мам WOMOMS, собрали автоворонку с сегментацией аудитории и подключили онлайн-кассу. Запуск прошёл в срок без технических сбоев.',
+      'Создали сайт и автоматизированный сценарий коммуникации для сообщества мам WOMOMS с учётом интересов разных групп аудитории.',
     details: [
-      { label: 'Услуги', value: 'Сайт, автоворонка, онлайн-касса' },
-      { label: 'Запуск', value: '*₽860к*', fake: true },
-      { label: 'Конверсия воронки', value: '*+180%*', fake: true },
+      { label: 'Решение', value: 'Сайт и автоматизация коммуникаций' },
+      { label: 'Аудитория', value: 'Сегментация по интересам' },
+      { label: 'Фокус', value: 'Удобное взаимодействие с сообществом' },
     ],
   },
   {
@@ -329,11 +325,6 @@ export default function Cases() {
                 ))}
               </div>
             )}
-
-            {/* Footnote for fake values */}
-            {selectedCase?.details.some((d) => d.fake) || selectedCase?.metricFake ? (
-              <p className="text-xs text-white/25 italic mb-4">* Данные уточняются — указаны ориентировочные значения</p>
-            ) : null}
 
             <div className="flex justify-end">
               <button
